@@ -2248,6 +2248,22 @@
       ]
     },
     {
+      "title": "قوشۇمچىسى توغرا ئۇچۇرلار",
+      "en": "Grammar-aware messages",
+      "description": "@uyghurcommunity/intl قىستۇرۇلغان قىممەتكە ماس قوشۇمچە ئۇلايدۇ.",
+      "href": "lab.html#lab-messages",
+      "keywords": [
+        "intl",
+        "i18n",
+        "messageformat",
+        "ICU",
+        "suffix",
+        "grammar",
+        "قوشۇمچە",
+        "ئۇچۇر"
+      ]
+    },
+    {
       "title": "ھەمكارلىق ۋە مىساللار",
       "en": "Contribute and community",
       "description": "تۆھپە قوللانمىسى، ھەقىقىي issue قېلىپى ۋە ئىچكى مىساللار.",
