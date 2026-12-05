@@ -2,10 +2,8 @@
 
 Optional React 18/19 adapters for Uyghur UI v0.4.0. The core remains framework-independent. All imports are safe during server rendering; native controllers bind after mount and are destroyed on unmount, including React Strict Mode remounts.
 
-The package is prepared as a GitHub release archive. npm registry publication remains deferred. Once the v0.4.0 assets are published:
-
 ```sh
-npm install https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-0.4.0.tgz https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-react-0.4.0.tgz
+npm install @uyghurcommunity/ui @uyghurcommunity/ui-react
 ```
 
 React, React DOM, and the core UI package are peer dependencies. Install your application's supported React version separately. The command above installs both version-pinned community archives, so npm does not need an unpublished core package from the registry.
@@ -27,6 +25,6 @@ All components use native elements. The writing field uses an uncontrolled DOM t
 
 The `example/` directory in a **cloned source repository** is a runnable Vite application using every adapter, controlled dialog/tabs/input, the real virtual keyboard and cleanup workflow, and all six interactions. Its local `file:` dependencies intentionally refer to that checkout. After installing dependencies, run `npm run dev` there. No application backend is included; the envelope is a local animation.
 
-For a portable application outside the checkout, [download the React example ZIP](https://uyghurcommunity.github.io/uyghur-ui/downloads/uyghur-ui-react-example.zip). Its manifest uses the pinned v0.4.0 core and React release archive URLs. Extract it, run `npm install`, then `npm run dev`. Those release assets must be published first; no unpublished npm package is required.
+For a portable application outside the checkout, [download the React example ZIP](https://uyghurcommunity.github.io/uyghur-ui/downloads/uyghur-ui-react-example.zip). Its manifest installs the v0.4.0 core and React packages from npm. Extract it, run `npm install`, then `npm run dev`.
 
 The ALKATIP Basma font is externally registered by the core stylesheet. No font binary is bundled. Code: MIT; preserve the core asset notices when copying cultural artwork or maps.

@@ -29,4 +29,4 @@ New components need an explicit semantic purpose, labeled controls, keyboard beh
 
 Keep scope focused and describe tests actually run. Mention any compatibility changes. Preserve existing license and third-party notices; new original contributions are submitted under this repository's MIT license, while separately licensed geographic/font assets retain their own terms. Follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-Publishing packages, tags and deployments is handled by maintainers. npm registry publishing is currently deferred; public GitHub release archives are the supported installation route. A contribution does not need to publish a package or contact other users.
+Publishing packages, tags and deployments is handled by maintainers. Packages are published to npm by the **Release to npm** workflow when a maintainer creates a GitHub release. A contribution does not need to publish a package or contact other users.

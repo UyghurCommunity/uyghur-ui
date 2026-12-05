@@ -8,10 +8,8 @@ Framework-independent CSS components and small native JavaScript controllers for
 
 ## Install
 
-npm registry publishing is deferred. Install the versioned GitHub release archive:
-
 ```sh
-npm install https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-0.4.0.tgz
+npm install @uyghurcommunity/ui
 ```
 
 In a bundler-based application:
@@ -161,10 +159,10 @@ The Lab also provides two composed, copyable layouts: a dashboard sidebar with a
 
 ## React and offline installation
 
-React wrappers are a separate **0.4.0** package; registry publication remains deferred:
+React wrappers are a separate **0.4.0** package:
 
 ```sh
-npm install https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-0.4.0.tgz https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-react-0.4.0.tgz
+npm install @uyghurcommunity/ui @uyghurcommunity/ui-react
 ```
 
 ```jsx
@@ -181,7 +179,7 @@ Your application supplies React. See the React package README for props and life
 The separate [Uyghur Starters](https://github.com/UyghurCommunity/uyghur-starters) create CLI **0.2.0** can generate local UI templates without a network template fetch:
 
 ```sh
-npm install --save-dev https://github.com/UyghurCommunity/uyghur-starters/releases/download/v0.2.0/uyghurcommunity-create-0.2.0.tgz
+npm install --save-dev @uyghurcommunity/create
 npx create-uyghur --ui-list
 npx create-uyghur --ui combobox --dir examples/new-combobox
 ```

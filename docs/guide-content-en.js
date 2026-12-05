@@ -1,6 +1,6 @@
 import { escapeHTML } from './site-shell.js';
-const release = 'https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-0.4.0.tgz';
-const reactRelease = 'https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-react-0.4.0.tgz';
+const release = '@uyghurcommunity/ui';
+const reactRelease = '@uyghurcommunity/ui-react';
 const code = (language, source) => `<pre data-language="${language}"><code>${escapeHTML(source.trim())}</code></pre>`;
 const table = (headings, rows) => `<div class="doc-table"><table><thead><tr>${headings.map(text=>`<th scope="col">${text}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(text=>`<td>${text}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const pages = [
@@ -11,14 +11,14 @@ const pages = [
 <h2 id="intro-included">What is included</h2>
 ${table(['Area','Included'],[['Core components','Buttons, forms, cards, navigation, dialogs, tabs, disclosures and plain-text notifications.'],['Application controls','Combobox, dropdown, drawer and a paginated data table; explicit controller cleanup.'],['Writing','Uyghur input support with validation, a cleanup preview and undo.'],['Cultural assets','110 outline icons, 63 cultural color variants, a flag and sourced map geometry.'],['Interaction tools','Six motion controllers and their CSS, with reduced-motion support.'],['Themes and React','Four theme presets and a separate React package.']])}
 <h2 id="intro-path">Choose a starting point</h2>
-<p>Use <a href="installation.html">Installation</a> for release archives, then copy the complete <a href="quick-start.html">quick start</a>. Explore the <a href="../../lab.html">Lab</a> for writing, themes and application controls; the <a href="../../interactions.html">Interactions gallery</a> contains six working cultural motion demos. <a href="../../community.html">Community</a> explains how to contribute fixes, components and translations.</p>
-<p>Version 0.4.0 is distributed through GitHub Releases. npm registry publishing remains deferred. Form delivery, application accounts and storage belong to your application. Demonstrations run locally in the browser and do not send messages.</p>`],
-['installation','Installation','getting-started','Install pinned core and React GitHub release archives, or use the source directly over HTTP.',`
+<p>Use <a href="installation.html">Installation</a> to add the package from npm, then copy the complete <a href="quick-start.html">quick start</a>. Explore the <a href="../../lab.html">Lab</a> for writing, themes and application controls; the <a href="../../interactions.html">Interactions gallery</a> contains six working cultural motion demos. <a href="../../community.html">Community</a> explains how to contribute fixes, components and translations.</p>
+<p>Version 0.4.0 is published on npm as <code>@uyghurcommunity/ui</code> and <code>@uyghurcommunity/ui-react</code>. Form delivery, application accounts and storage belong to your application. Demonstrations run locally in the browser and do not send messages.</p>`],
+['installation','Installation','getting-started','Install the core and React packages from npm, or use the source directly over HTTP.',`
 <h2 id="install-requirements">Requirements</h2>
 <p>Use Node.js 20 or newer for package and command-line work, plus the package manager already used by your application. The vanilla core has no runtime JavaScript dependencies. CSS requires a bundler that supports CSS imports, or a normal stylesheet link. Native dialog, ES modules and modern CSS require a compatible browser.</p>
-<h2 id="install-package">Install a pinned release</h2>
+<h2 id="install-package">Install from npm</h2>
 ${code('sh',`npm install ${release}\n# Alternatives:\npnpm add ${release}\nyarn add ${release}`)}
-<p>Choose one command, run it inside your project, and commit the resulting lockfile. The bare registry command <code>npm install @uyghurcommunity/ui</code> is not the current distribution method.</p>
+<p>Choose one command, run it inside your project, and commit the resulting lockfile.</p>
 ${code('js',`import '@uyghurcommunity/ui/styles.css';\nimport { bindDialog, iconSVG } from '@uyghurcommunity/ui';`)}
 <h2 id="install-react">React package</h2>
 ${code('sh',`npm install ${release} ${reactRelease}`)}
@@ -28,7 +28,7 @@ ${code('jsx',`import '@uyghurcommunity/ui/styles.css';\nimport { Button, Icon, D
 ${code('sh',`git clone https://github.com/UyghurCommunity/uyghur-ui.git\ncd uyghur-ui\npython3 -m http.server 4173 --bind 127.0.0.1`)}
 <p>Put your example in the repository root, link <code>./src/styles.css</code>, and import <code>./src/index.js</code> in a module script. Serve ES modules through HTTP. Relative source paths in the quick start assume this directory; adjust them if you move the file.</p>
 <h2 id="install-installer">Offline component installer</h2>
-${code('sh',`npm install --save-dev https://github.com/UyghurCommunity/uyghur-starters/releases/download/v0.2.0/uyghurcommunity-create-0.2.0.tgz\nnpx create-uyghur --ui-list\nnpx create-uyghur --ui combobox --dir examples/new-combobox`)}
+${code('sh',`npm install --save-dev @uyghurcommunity/create\nnpx create-uyghur --ui-list\nnpx create-uyghur --ui combobox --dir examples/new-combobox`)}
 <p>The create CLI 0.2 supports <code>--ui-list</code> to list available examples, and <code>--ui &lt;id&gt; --dir &lt;relative/new-directory&gt;</code> to create one. IDs are <code>writing-field</code>, <code>dialog</code>, <code>combobox</code>, <code>dropdown</code>, <code>drawer</code> and <code>data-table</code>. It uses local templates; choose a new relative directory and retain the generated notices. It does not publish or deploy your project.</p>
 <h2 id="install-check">Verify installation</h2>
 ${code('sh',`node --input-type=module -e "import { iconNames } from '@uyghurcommunity/ui'; console.log(iconNames.length)"`)}
@@ -132,7 +132,7 @@ ${code('css',`.panel {padding-inline:1.25rem;margin-inline:auto;border-inline-st
 <p>Automated tests catch some regressions, but browser, screen-reader and human keyboard checks remain valuable. Report the browser, assistive technology, steps and observed behavior in a <a href="../../community.html">reproducible issue</a>; the library does not claim independent certification.</p>`],
 ['faq','FAQ and troubleshooting','resources','Resolve archive installation, fonts, copy failures, SSR and contribution questions.',`
 <h2 id="faq-install">The registry cannot find the package</h2>
-<p>npm registry publishing is deferred. Use the complete pinned GitHub archive URL in <a href="installation.html">Installation</a>, inside your own project. Core and React are separate archives; install both when using the React wrappers. Commit your lockfile and verify which release it resolves.</p>
+<p>Install from npm as shown in <a href="installation.html">Installation</a>, inside your own project. Core and React are separate packages; install both when using the React wrappers. Commit your lockfile.</p>
 <h2 id="faq-style">Components look like plain HTML</h2>
 <p>Confirm that styles.css loaded and the controls are inside ug-ui. A plain browser page needs relative imports or an import map; bare package imports normally belong in a bundler. The quick start assumes its HTML is stored in the checkout root and served over HTTP.</p>
 <h2 id="faq-font">ALKATIP Basma did not load</h2>

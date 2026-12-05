@@ -1,23 +1,22 @@
 import { escapeMarkup } from '../src/icons.js';
 
-const release = 'https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-0.4.0.tgz';
+const release = '@uyghurcommunity/ui';
 const code = (language, source) => `<pre data-language="${language}"><code>${escapeMarkup(source.trim())}</code></pre>`;
 const note = (title, text) => `<aside class="doc-callout"><strong>${title}</strong><p>${text}</p></aside>`;
 const table = (headings, rows) => `<div class="doc-table"><table><thead><tr>${headings.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 
-const release040 = 'https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/';
-const starterRelease = 'https://github.com/UyghurCommunity/uyghur-starters/releases/download/v0.2.0/uyghurcommunity-create-0.2.0.tgz';
+const starterRelease = '@uyghurcommunity/create';
 const additions040 = {
   introduction: `<h2 id="intro-040">يېزىق، قوللىنىشچان بۆلەك ۋە ئىككى تىللىق قوللانما</h2><p>0.4.0 دە ئۇيغۇرچە يېزىق كونتروللىغۇچى، ئىزدەپ تاللاش، ئېچىلما تىزىملىك، يان كۆزنەك، سانلىق مەلۇمات جەدۋىلى، تۆت ئۇسلۇب ۋە React بوغچىسى قوشۇلدى. <a href="../lab.html">تەجرىبەخانا</a>دا سىناڭ، <a href="en/introduction.html" lang="en">English documentation</a> نى ئوقۇڭ ياكى <a href="../community.html">ھەمكارلىق قوللانمىسى</a>دىن تۆھپە يولىنى تاللاڭ.</p>`,
-  installation: `<h2 id="install-react">React بوغچىسى</h2>${code('sh',`npm install ${release040}uyghurcommunity-ui-0.4.0.tgz ${release040}uyghurcommunity-ui-react-0.4.0.tgz`)}${code('jsx',`import '@uyghurcommunity/ui/styles.css';
+  installation: `<h2 id="install-react">React بوغچىسى</h2>${code('sh',`npm install @uyghurcommunity/ui @uyghurcommunity/ui-react`)}${code('jsx',`import '@uyghurcommunity/ui/styles.css';
 import { Button, Icon, Dialog, Tabs, UyghurInput, Interaction } from '@uyghurcommunity/ui-react';
 export function Hello() {
   return <main className="ug-ui" lang="ug" dir="rtl"><Button>باشلاڭ</Button><Icon name="dutar" /></main>;
-}`)}<p>React نى قوللىنىشچان تۈرىڭىز تەمىنلەيدۇ. تەركىبلەرنىڭ props ۋە ھايات دەۋرى ئۈچۈن React بوغچىسىنىڭ README سىنى كۆرۈڭ؛ بىر ئېلېمېنتقا ئىككى كونترولنى بىرگە باغلىماڭ. npm تىزىملىكىگە ئېلان قىلىش ھازىرچە كېچىكتۈرۈلگەن.</p><h2 id="install-cli">تورسىز بۆلەك قاچىلاش</h2>${code('sh',`npm install --save-dev ${starterRelease}
+}`)}<p>React نى قوللىنىشچان تۈرىڭىز تەمىنلەيدۇ. تەركىبلەرنىڭ props ۋە ھايات دەۋرى ئۈچۈن React بوغچىسىنىڭ README سىنى كۆرۈڭ؛ بىر ئېلېمېنتقا ئىككى كونترولنى بىرگە باغلىماڭ.</p><h2 id="install-cli">تورسىز بۆلەك قاچىلاش</h2>${code('sh',`npm install --save-dev ${starterRelease}
 npx create-uyghur --ui-list
 npx create-uyghur --ui combobox --dir examples/new-combobox`)}<p>CLI 0.2.0 نىڭ تاللاشلىرى: writing-field، dialog، combobox، dropdown، drawer، data-table. <code dir="ltr">--dir</code> ئۈچۈن يېڭى نىسپىي مۇندەرىجە تاللاڭ؛ بۇ قورال يەرلىك قېلىپ ئىشلىتىدۇ، تورغا ئېلان قىلمايدۇ.</p>`,
-  components: `<h2 id="components-application">قوللىنىشچان بۆلەكلەر ۋە React</h2><p><a href="../lab.html#lab-components">تەجرىبەخانىدا</a> ئىزدەپ تاللاش، ئېچىلما تىزىملىك، يان كۆزنەك ۋە جەدۋەلنىڭ ھەقىقىي HTML مىساللىرى بار. كونتروللارنى بىرلەشتۈرگەن باشقۇرۇش تاختىسى (يان تىزىملىك ۋە جەدۋەل) ۋە ماقالە تەھرىرلىگۈچ (يېزىق، ئالدىن كۆرۈش ۋە يەرلىك چىقىرىش) نىمۇ كۆچۈرۈپ ئىشلەتكىلى بولىدۇ. ئۇسلۇب يولى <code dir="ltr">@uyghurcommunity/ui/blocks.css</code>، ئاساسىي CSS ئىچىدىنمۇ يۈكلىنىدۇ. جەدۋەل يەرلىك قۇرلارنى سۈزۈپ، رەتلەپ ۋە بەتلەيدۇ؛ سانلىق مەلۇماتنى ئېلىش ياكى ساقلاشنى تۈرىڭىز باشقۇرىدۇ. ھەر كونترولنىڭ <code dir="ltr">destroy()</code> نى ھەقىقىي unmount ۋاقتىدا چاقىرىڭ.</p><p><code dir="ltr">@uyghurcommunity/ui-react</code> بولسا ئايرىم بوغچا؛ Button، Icon، Dialog، Tabs، UyghurInput ۋە Interaction نى export قىلىدۇ. <a href="installation.html#install-react">نەشر ئارخىپىدىن قاچىلاڭ</a>.</p>`,
+  components: `<h2 id="components-application">قوللىنىشچان بۆلەكلەر ۋە React</h2><p><a href="../lab.html#lab-components">تەجرىبەخانىدا</a> ئىزدەپ تاللاش، ئېچىلما تىزىملىك، يان كۆزنەك ۋە جەدۋەلنىڭ ھەقىقىي HTML مىساللىرى بار. كونتروللارنى بىرلەشتۈرگەن باشقۇرۇش تاختىسى (يان تىزىملىك ۋە جەدۋەل) ۋە ماقالە تەھرىرلىگۈچ (يېزىق، ئالدىن كۆرۈش ۋە يەرلىك چىقىرىش) نىمۇ كۆچۈرۈپ ئىشلەتكىلى بولىدۇ. ئۇسلۇب يولى <code dir="ltr">@uyghurcommunity/ui/blocks.css</code>، ئاساسىي CSS ئىچىدىنمۇ يۈكلىنىدۇ. جەدۋەل يەرلىك قۇرلارنى سۈزۈپ، رەتلەپ ۋە بەتلەيدۇ؛ سانلىق مەلۇماتنى ئېلىش ياكى ساقلاشنى تۈرىڭىز باشقۇرىدۇ. ھەر كونترولنىڭ <code dir="ltr">destroy()</code> نى ھەقىقىي unmount ۋاقتىدا چاقىرىڭ.</p><p><code dir="ltr">@uyghurcommunity/ui-react</code> بولسا ئايرىم بوغچا؛ Button، Icon، Dialog، Tabs، UyghurInput ۋە Interaction نى export قىلىدۇ. <a href="installation.html#install-react">npm دىن قاچىلاڭ</a>.</p>`,
   javascript: `<h2 id="api-writing">ئۇيغۇرچە يېزىق كونتروللىغۇچى</h2>${code('js',`import { bindUyghurInput } from '@uyghurcommunity/ui/writing';
 const writing = bindUyghurInput(root, { maxLength: 10000, onChange(value) { console.log(value); } });
 const preview = writing.previewCleanup();
@@ -52,7 +51,7 @@ ${table(['بۆلەك', 'ئىشلىتىش ئورنى'], [
 ])}
 <h2 id="intro-path">قايسى يەردىن باشلايمەن؟</h2>
 <ol><li><a href="installation.html">قاچىلاش</a> بۆلىكىدىن تۈرىڭىزگە ماس ئۇسۇلنى تاللاڭ.</li><li><a href="quick-start.html">تېز باشلاش</a> مىسالى بىلەن ھەقىقىي كۆزنەك ۋە فورما قۇرۇڭ.</li><li><a href="components.html">بۆلەكلەر</a> ۋە <a href="icons.html">سىنبەلگىلەر</a> قوللانمىسىدىن لازىملىقىنى تېپىڭ.</li><li><a href="theming.html">رەڭ ۋە خەتنى خاسلاشتۇرۇڭ</a>، ئاندىن <a href="accessibility.html">كۇنۇپكا تاختىسى بىلەن سىناڭ</a>.</li></ol>
-${note('ھازىرقى نەشر · 0.4.0', 'قاچىلاش بوغچىسى GitHub Releases دا بار. npm تىزىملىكىگە ئېلان قىلىش ھازىرچە كېچىكتۈرۈلگەن؛ قوللانمىدىكى نەشرى بەلگىلەنگەن ئادرېسنى ئىشلىتىڭ.')}
+${note('ھازىرقى نەشر · 0.4.0', 'بوغچا npm دا ئېلان قىلىندى: <code dir="ltr">npm install @uyghurcommunity/ui</code>')}
 <h2 id="intro-interactions">جانلىق UI نى سىناڭ</h2>
 <p><a href="../interactions.html">جانلىق تەسىرلەر كۆرگەزمىسى</a>دىن 6 ئەسلى مىسالنى سىناڭ. ھەر مىسالدا HTML، CSS ۋە JavaScript نى تولۇق كۆچۈرۈش ياكى بىر HTML ھۆججىتى قىلىپ چۈشۈرۈش بار. كۆرگەزمىنىڭ ئۈستىدىكى كۇنۇپكا ھەرىكەتنى توختىتىدۇ؛ سىستېمىنىڭ ھەرىكەتنى ئازايتىش تەڭشىكىگە ئەمەل قىلىنىدۇ. تاللاش، كۇنۇپكا ۋە سۈرگۈچلەر كۇنۇپكا تاختىسى بىلەنمۇ ئىشلەيدۇ.</p>
 <p>0.4.0 نەشرىدە بۇ مىساللارنىڭ كونتروللىرى <code dir="ltr">@uyghurcommunity/ui/interactions</code> ۋە ئايرىم CSS يولىدا بار. «كودىنى كۆرۈش ۋە ئىشلىتىش» نى ئېچىپ، تولۇق HTML نى كۆچۈرۈپ <code dir="ltr">demo.html</code> نامىدا ساقلاڭ ياكى بىۋاسىتە چۈشۈرۈڭ. خەت جانلاندۇرۇش مىسالى پەقەت يەرلىك سىناق، ئۇچۇر ئەۋەتمەيدۇ. خەرىتە مىسالى چۈشۈرۈلگەن HTML غا ھەر ئىككى SVG نى ئۆز ئىچىگە ئالىدۇ.</p>
@@ -66,7 +65,7 @@ ${note('ھازىرقى نەشر · 0.4.0', 'قاچىلاش بوغچىسى GitHub
     body: `
 <h2 id="install-requirements">ئالدىن تەييارلىق</h2>
 <p>بوغچا بىلەن ئىشلەش ئۈچۈن <bdi dir="ltr" lang="en">Node.js 20+</bdi> ۋە ئۆز تۈرىڭىزنىڭ بوغچا باشقۇرغۇچىسى لازىم. كۈتۈپخانىنىڭ ئىجرا ۋاقتىدا باشقا JavaScript بوغچىسىغا تايىنىشچانلىقى يوق. تۈرىڭىزدە بار قۇرۇلۇش قورالىنى داۋاملىق ئىشلىتەلەيسىز.</p>
-${note('توغرا قاچىلاش ئادرېسى', 'ھازىرچە يالغۇز <code dir="ltr">npm install @uyghurcommunity/ui</code> نى ئىشلەتمەڭ. تۆۋەندىكى بۇيرۇقلار GitHub دىكى 0.4.0 نەشر ئارخىپىنى قاچىلايدۇ.')}
+${note('npm دىن قاچىلاش', 'بوغچا npm دا بار. تۆۋەندىكى بۇيرۇقلارنىڭ بىرىنى تۈرىڭىزنىڭ ئىچىدە ئىجرا قىلىڭ.')}
 <h2 id="install-package">نەشر بوغچىسىنى قاچىلاش</h2>
 <h3>npm</h3>${code('sh', `npm install ${release}`)}
 <h3>pnpm</h3>${code('sh', `pnpm add ${release}`)}
@@ -468,7 +467,7 @@ ${code('html', `<button class="ug-button ug-button--icon" type="button" aria-lab
     description: 'قاچىلاش، خەت يۈكلىنىشى، copy، SSR ۋە بۆلەكلەرنىڭ ئادەتتىكى مەسىلىلىرىگە جاۋاب.',
     body: `
 <h2 id="faq-install">npm بوغچىنى تاپالمىدى، نېمە قىلىمەن؟</h2>
-<p>npm تىزىملىكىگە ئېلان قىلىش ھازىرچە كېچىكتۈرۈلگەن. <a href="installation.html#install-package">GitHub ئارخىپىنىڭ تولۇق ئادرېسى بار بۇيرۇق</a>نى ئىشلىتىڭ. Node نىڭ 20 ياكى ئۇنىڭدىن يۇقىرى نەشرىنى تاللاپ، بۇيرۇقنى تۈرىڭىزنىڭ ئىچىدە ئىجرا قىلىڭ.</p>
+<p>بوغچا npm دا <code dir="ltr">@uyghurcommunity/ui</code> نامىدا ئېلان قىلىندى. <a href="installation.html#install-package">قاچىلاش بۇيرۇقى</a>نى ئىشلىتىڭ. Node نىڭ 20 ياكى ئۇنىڭدىن يۇقىرى نەشرىنى تاللاپ، بۇيرۇقنى تۈرىڭىزنىڭ ئىچىدە ئىجرا قىلىڭ.</p>
 <h2 id="faq-style">كۇنۇپكا ئاددىي HTML غا ئوخشايدۇ</h2>
 <p><code dir="ltr">styles.css</code> نىڭ يۈكلەنگەنلىكىنى ۋە توغرا نىسپىي يولنى تەكشۈرۈڭ. قىسمىڭىزنى <code dir="ltr">ug-ui</code> قاچىسىغا قويۇڭ. قۇرۇلۇش قورالى يوق بەتتە bare package import ئىشلىتىش ئۈچۈن import map ياكى باشقا ھەل قىلىش لازىم؛ ئاددىي مىسالدا <code dir="ltr">./src/index.js</code> نى ئىشلىتىڭ.</p>
 <h2 id="faq-font">خەت ALKATIP Basma دا كۆرۈنمىدى</h2>
@@ -501,6 +500,6 @@ ${code('html', `<button class="ug-button ug-button--icon" type="button" aria-lab
 <p><a href="https://github.com/UyghurCommunity/uyghur-ui/releases/tag/v0.1.0">0.1.0 نەشر ئارخىپى</a> ئۆز پېتى ساقلانغان. يېڭى تۈر ئۈچۈن <a href="installation.html">0.4.0 قاچىلاش ئۇسۇلى</a>نى تاللاڭ.</p>
 <h2 id="changes-site">قوللانما ۋە بوغچا نەشرى</h2>
 <p>بۇ قوللانما ھازىرقى 0.4.0 API نى چۈشەندۈرىدۇ. تور بېتىدىكى يېڭى قوللانما ياكى لايىھە ئۆزگىرىشى ھەمىشە يېڭى بوغچا نەشرى دېگەنلىك ئەمەس. قاچىلانغان بوغچا نەشرىنى ئۆز تۈرىڭىزنىڭ قۇلۇپ ھۆججىتى ۋە package ئۇچۇرى بىلەن سېلىشتۇرۇڭ.</p>
-${note('نەشرنى يېڭىلاش', 'نەشرى بەلگىلەنگەن GitHub ئارخىپ يولىنى ئىشلىتىڭ. يېڭى بوغچا قاچىلاشتىن بۇرۇن ئۆز تۈرىڭىزدىكى فورما، كۆزنەك، بەتكۈچ ۋە سىنبەلگە import لىرىنى تەكشۈرۈڭ.')}`,
+${note('نەشرنى يېڭىلاش', 'يېڭى نەشرنى npm دىن قاچىلاڭ. يېڭى بوغچا قاچىلاشتىن بۇرۇن ئۆز تۈرىڭىزدىكى فورما، كۆزنەك، بەتكۈچ ۋە سىنبەلگە import لىرىنى تەكشۈرۈڭ.')}`,
   },
 ].map((page) => Object.freeze({ ...page, body: page.slug === 'changelog' ? additions040.changelog + page.body : page.body + (additions040[page.slug] || '') })));
