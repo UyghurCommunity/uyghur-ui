@@ -1,3 +1,5 @@
+import { iconSVG } from '../src/icons.js';
+const icon = (name) => iconSVG(name, { size: 16 });
 export const components = [
   {
     id: 'buttons', title: 'كۇنۇپكىلار', category: 'actions', description: 'ئاساسىي، ئىككىلەمچى، ئاددىي ۋە سىنبەلگىلىك كۇنۇپكىلار.',
@@ -21,7 +23,7 @@ export const components = [
   },
   {
     id: 'navigation', title: 'تىزىملىك ۋە يولباشلاش', category: 'layout', description: 'ھەقىقىي ئۇلانمىلار ۋە ئېكران چوڭلۇقىغا ماس يىغىلىدىغان تىزىملىك.',
-    html: `<nav class="ug-nav" aria-label="مىسال يولباشلاش"><a href="#components" aria-current="page">بۆلەكلەر</a><a href="#icons">سىنبەلگىلەر</a><a href="#flag">بايراق</a></nav><hr class="ug-divider"><button class="ug-button ug-button--secondary" id="nav-open" type="button" aria-controls="nav-panel" aria-expanded="false"><span data-ug-icon="menu"></span> قوشۇمچە تىزىملىك</button><nav class="ug-nav" id="nav-panel" aria-label="مىسال قوشۇمچە تىزىملىك" hidden><a href="#install">قاچىلاش</a><a href="https://github.com/UyghurCommunity/uyghur-ui">مەنبە كودى ↗</a></nav>`,
+    html: `<nav class="ug-nav" aria-label="مىسال يولباشلاش"><a href="#components" aria-current="page">بۆلەكلەر</a><a href="#icons">سىنبەلگىلەر</a><a href="#flag">بايراق</a></nav><hr class="ug-divider"><button class="ug-button ug-button--secondary" id="nav-open" type="button" aria-controls="nav-panel" aria-expanded="false"><span data-ug-icon="menu"></span> قوشۇمچە تىزىملىك</button><nav class="ug-nav" id="nav-panel" aria-label="مىسال قوشۇمچە تىزىملىك" hidden><a href="#install">قاچىلاش</a><a href="https://github.com/UyghurCommunity/uyghur-ui">مەنبە كودى ${icon('external-link')}</a></nav>`,
     js: `import { bindDisclosure } from '@uyghurcommunity/ui';\nconst menu = bindDisclosure(\n  document.getElementById('nav-open'),\n  document.getElementById('nav-panel'),\n);\n// menu.setOpen(false); menu.destroy();`,
   },
   {

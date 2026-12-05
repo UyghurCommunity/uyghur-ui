@@ -73,7 +73,7 @@ Installed-package asset subpaths include `@uyghurcommunity/ui/icons/flower`, `@u
 
 ## Uyghur cultural collection · مىراس سىنبەلگىلىرى
 
-The cultural collection introduced 36 new themes and full color variants in **0.3.0**, retained in **0.4.0**. There are now **110 outline icons**, including **63 cultural pictograms and motifs with matching color variants**. The gallery supports Uyghur labels, English names, spelling aliases, category filters and variant selection.
+The cultural collection introduced 36 new themes and full color variants in **0.3.0**, retained in **0.4.1**. There are now **110 outline icons**, including **63 cultural pictograms and motifs with matching color variants**. The gallery supports Uyghur labels, English names, spelling aliases, category filters and variant selection.
 
 | Collection | Icons |
 | --- | --- |
@@ -159,7 +159,7 @@ The Lab also provides two composed, copyable layouts: a dashboard sidebar with a
 
 ## React and offline installation
 
-React wrappers are a separate **0.4.0** package:
+React wrappers are a separate **0.4.1** package:
 
 ```sh
 npm install @uyghurcommunity/ui @uyghurcommunity/ui-react

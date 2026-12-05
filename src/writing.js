@@ -1,4 +1,5 @@
 import { createKeyboard } from './vendor/keyboard/index.js';
+import { iconSVG } from './icons.js';
 import { previewCleanup as createCleanupPreview, visibleText } from './vendor/text/index.js';
 
 /** Bind real Uyghur keyboard input and an explicit, reversible Unicode cleanup workflow. */
@@ -16,6 +17,9 @@ export function bindUyghurInput(root, { onChange, maxLength = 10000 } = {}) {
   const limit = Math.min(maxLength, nativeLimit);
   input.setAttribute('maxlength', String(limit)); input.setAttribute('dir', 'auto'); preview.setAttribute('dir', 'auto'); toggle.setAttribute('aria-expanded', String(!host.hidden));
   const keyboard = createKeyboard(input, { container: host, direction: 'preserve', physical: false });
+  // Show the package's arrow icon instead of the vendored keyboard's backspace glyph; its aria-label is unchanged.
+  const erase = host.querySelector('.ug-keyboard__key[data-action="backspace"]');
+  if (erase) { const label = erase.ownerDocument.createElement('span'); label.textContent = 'ئۆچۈرۈش'; label.style.marginInlineStart = '.35em'; erase.innerHTML = iconSVG('arrow-right', { size: 16 }); erase.append(label); }
   let destroyed = false, composing = false, replacing = false, pending = null, undo = null, reported = input.value;
   const alive = () => { if (destroyed) throw new Error('Writing controller has been destroyed'); };
   const say = (message) => { status.textContent = message; };

@@ -4,4 +4,4 @@ From this directory run `npm install`, then `npm run dev`. Local `file:` depende
 
 Try ordinary typing and the virtual keyboard, preview/apply/undo Unicode cleanup, the controlled dialog and RTL tabs, and all six interactions. The shared pause switch and system reduced-motion preferences apply to the interactions.
 
-When using this example outside the source repository, replace both local `file:` dependencies with `^0.4.0` versions of `@uyghurcommunity/ui` and `@uyghurcommunity/ui-react` from npm. Font binaries are not included; ALKATIP Basma uses the supplied external font URLs.
+When using this example outside the source repository, replace both local `file:` dependencies with `^0.4.1` versions of `@uyghurcommunity/ui` and `@uyghurcommunity/ui-react` from npm. Font binaries are not included; ALKATIP Basma uses the supplied external font URLs.

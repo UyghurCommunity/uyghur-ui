@@ -79,7 +79,7 @@ test('community page is generated from real issue templates and labels its showc
 test('0.4 documentation preserves the facts of earlier releases and installs from npm',async()=>{
  for(const pages of [guidePages,guidePagesEn]){
   const changes=pages.find(p=>p.slug==='changelog').body;
-  for(const id of ['changes-040','changes-030','changes-020','changes-010'])assert.ok(changes.includes(`id="${id}"`));
+  for(const id of ['changes-041','changes-040','changes-030','changes-020','changes-010'])assert.ok(changes.includes(`id="${id}"`));
   const old020=changes.split('id="changes-020"')[1].split('id="changes-010"')[0];for(const count of ['24','74','27'])assert.ok(old020.includes(count));
   assert.ok(changes.split('id="changes-010"')[1].includes('50'));
   const install=pages.find(p=>p.slug==='installation').body;

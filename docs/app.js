@@ -36,7 +36,7 @@ const cards = [];
 for (const component of components) {
   const card = document.createElement('article'); card.className = 'component'; card.id = `component-${component.id}`;
   const head = document.createElement('div'); head.className = 'component-head';
-  const h = document.createElement('h3'), description = document.createElement('p'), guideLink = document.createElement('a'); h.textContent = component.title; description.textContent = component.description; guideLink.className = 'component-guide-link'; guideLink.href = 'guide/components.html'; guideLink.textContent = 'ئىشلىتىش قوللانمىسى ↗'; head.append(h, description, guideLink);
+  const h = document.createElement('h3'), description = document.createElement('p'), guideLink = document.createElement('a'); h.textContent = component.title; description.textContent = component.description; guideLink.className = 'component-guide-link'; guideLink.href = 'guide/components.html'; guideLink.textContent = 'ئىشلىتىش قوللانمىسى'; guideLink.insertAdjacentHTML('beforeend', '<span class="di di-next" aria-hidden="true"></span>'); head.append(h, description, guideLink);
   const preview = document.createElement('div'); preview.className = 'component-preview'; preview.innerHTML = component.html; // Fixed local component markup, never user input.
   const details = document.createElement('details'); details.className = 'component-code';
   const summary = document.createElement('summary'); summary.textContent = 'كودىنى كۆرۈش';
@@ -135,7 +135,7 @@ function openLinkedGalleryTarget() {
 }
 bindings.push(bindGalleryLinks(window, document, openLinkedGalleryTarget));
 const motion = matchMedia('(prefers-reduced-motion: reduce)'); let paused = false, inView = true;
-function syncMotion() { const stopped = paused || motion.matches; document.documentElement.dataset.motion = stopped || document.hidden || !inView ? 'paused' : 'running'; $('motion').disabled = motion.matches; $('motion').setAttribute('aria-pressed', String(stopped)); $('motion').textContent = motion.matches ? 'ھەرىكەت ئازايتىلغان' : paused ? 'داۋاملاشتۇرۇش ▷' : 'توختىتىش Ⅱ'; }
+function syncMotion() { const stopped = paused || motion.matches; document.documentElement.dataset.motion = stopped || document.hidden || !inView ? 'paused' : 'running'; $('motion').disabled = motion.matches; $('motion').setAttribute('aria-pressed', String(stopped)); $('motion').textContent = motion.matches ? 'ھەرىكەت ئازايتىلغان' : paused ? 'داۋاملاشتۇرۇش' : 'توختىتىش'; }
 $('motion').hidden = false; $('motion').addEventListener('click', () => { paused = !paused; syncMotion(); }); motion.addEventListener('change', syncMotion); document.addEventListener('visibilitychange', syncMotion);
 let visibility;
 if ('IntersectionObserver' in window) { visibility = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncMotion(); }); visibility.observe($('hero-board')); }

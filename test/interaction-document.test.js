@@ -90,7 +90,7 @@ test('comparison downloads embed both complete map geometries with the same nort
   }
   assert.match(svgs[0], /fill="none"/);
   assert.match(svgs[1], /fill="#559EE2"/);
-  assert.match(html, /N ↑/);
+  assert.match(html, /ugx-map-north[^>]*>N <svg[^>]*aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"\/><\/svg>/);
   assert.match(css, /\.ugx-compare-scene\{[^}]*direction:ltr/);
   assert.match(css, /\.ugx-map-layer img\{[^}]*transform:none/);
   assert.doesNotMatch(html, /src="assets\/maps\//);
