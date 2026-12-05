@@ -76,15 +76,16 @@ test('community page is generated from real issue templates and labels its showc
  for(const file of ['CONTRIBUTING.md','CODE_OF_CONDUCT.md'])assert.ok((await read(file)).length>500);
 });
 
-test('0.4 documentation preserves the facts of earlier releases and uses pinned archive installs',async()=>{
+test('0.4 documentation preserves the facts of earlier releases and installs from npm',async()=>{
  for(const pages of [guidePages,guidePagesEn]){
   const changes=pages.find(p=>p.slug==='changelog').body;
   for(const id of ['changes-040','changes-030','changes-020','changes-010'])assert.ok(changes.includes(`id="${id}"`));
   const old020=changes.split('id="changes-020"')[1].split('id="changes-010"')[0];for(const count of ['24','74','27'])assert.ok(old020.includes(count));
   assert.ok(changes.split('id="changes-010"')[1].includes('50'));
   const install=pages.find(p=>p.slug==='installation').body;
-  for(const file of ['uyghurcommunity-ui-0.4.0.tgz','uyghurcommunity-ui-react-0.4.0.tgz','uyghurcommunity-create-0.2.0.tgz'])assert.ok(install.includes(file));
+  for(const name of ['@uyghurcommunity/ui','@uyghurcommunity/ui-react','@uyghurcommunity/create'])assert.ok(install.includes(name));
+  assert.ok(!install.includes('.tgz'));
  }
- const readme=await read('README.md');assert.ok(readme.includes('registry publication remains deferred')||readme.includes('registry publishing is deferred'));
+ const readme=await read('README.md');assert.ok(readme.includes('npm install @uyghurcommunity/ui'));assert.ok(!/deferred/.test(readme));
  assert.ok(readme.includes('guide/en/introduction.html'));assert.ok(readme.includes('CONTRIBUTING.md'));
 });
