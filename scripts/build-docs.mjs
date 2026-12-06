@@ -19,7 +19,7 @@ function searchableText(body) {
 const locales=[{lang:'ug',dir:'rtl',pages:guidePages,folder:'guide',prefix:'../'},{lang:'en',dir:'ltr',pages:guidePagesEn,folder:'guide/en',prefix:'../../'}];
 for(const {lang,dir,pages,folder,prefix} of locales){
  await mkdir(resolve(root,folder),{recursive:true});
- const en=lang==='en', labels=en?{docs:'Documentation',skip:'Skip to content',toc:'On this page',prev:'Previous',next:'Next',improve:'Improve this guide',together:'Build together.',help:'Found a problem or have a question?',brand:'Uyghur UI'}:{docs:'قوللانما',skip:'مەزمۇنغا ئاتلاش',toc:'بۇ بەتتە',prev:'ئالدىنقى بەت',next:'كېيىنكى بەت',improve:'بۇ قوللانمىنى ياخشىلاش',together:'بىرلىكتە ياخشىلايلى.',help:'سوئال ياكى خاتالىق بايقىدىڭىزمۇ؟',brand:'ئۇيغۇرچە UI'};
+ const en=lang==='en', labels=en?{docs:'Documentation',skip:'Skip to content',toc:'On this page',prev:'Previous',next:'Next',improve:'Improve this guide',together:'Build together.',help:'Found a problem or have a question?',brand:'Uyghur UI'}:{docs:'قوللانما',skip:'ئاساسىي مەزمۇنغا ئۆتۈش',toc:'بۇ بەتتە',prev:'ئالدىنقى بەت',next:'كېيىنكى بەت',improve:'بۇ قوللانمىنى ياخشىلاش',together:'بىرلىكتە ياخشىلايلى.',help:'سوئال ياكى خاتالىق بايقىدىڭىزمۇ؟',brand:'ئۇيغۇرچە UI'};
  for(let index=0;index<pages.length;index++){
   const page=pages[index],previous=pages[index-1],next=pages[index+1],headings=tableOfContents(page.body),options={prefix,active:page.slug,lang};
   const pager=`<nav class="docs-pager" aria-label="${labels.docs}">${previous?`<a href="${previous.slug}.html"><small>${labels.prev}</small><span>${escapeHTML(previous.title)}</span></a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><small>${labels.next}</small><span>${escapeHTML(next.title)}</span></a>`:'<span></span>'}</nav>`;
