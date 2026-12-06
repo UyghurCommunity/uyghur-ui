@@ -8,8 +8,8 @@ export const messageExamples = Object.freeze([
   { id: 'saved', label: 'ساقلاش', source: '{folder, noun, dative} ساقلاندى' },
   { id: 'unread', label: 'سان', source: '{count, plural, =0 {يېڭى ئۇچۇر يوق} other {# يېڭى ئۇچۇر}}' },
   { id: 'more', label: 'ساندىن كېيىنكى قوشۇمچە', source: '{count, noun, ablative} ئارتۇق كىشى قاتناشتى' },
-  { id: 'weather', label: 'مەنپىي سان', source: '{city, noun, locative} ھاۋا {temperature} گرادۇس ({temperature, spellout} گرادۇس)' },
-  { id: 'route', label: 'تىزىملىك', source: '{cities, list, dative} بارىمىز' },
+  { id: 'weather', label: 'مەنپىي سان', source: '{city, noun, genitive} ھاۋا تېمپېراتۇرىسى {sign, select, below {نۆلدىن تۆۋەن {degrees, spellout}} other {{degrees, spellout}}} گرادۇس ({temperature} °C)' },
+  { id: 'route', label: 'تىزىملىك · ئورتاق قوشۇمچە', source: '{cities, list, dative} بارىمىز' },
 ]);
 
 export const messageCities = Object.freeze(['قەشقەر', 'خوتەن', 'ئاقسۇ', 'غۇلجا', 'تۇرپان']);
@@ -24,16 +24,16 @@ export const defaultMessageValues = Object.freeze({ folder: 'ھۆججەتلەر'
  * @returns {{ id: string, source: string, text: string, notes: string[], error: string }[]}
  */
 export function renderMessages({ folder, count, city, temperature }) {
-  const values = { folder: String(folder ?? '').trim(), count, city, temperature, cities: ['ئۈرۈمچى', city] };
+  const values = { folder: String(folder ?? '').trim(), count, city, temperature, cities: ['ئۈرۈمچى', city], sign: temperature < 0 ? 'below' : 'other', degrees: Math.abs(temperature) };
   return messageExamples.map(({ id, source }) => {
     try {
-      if (/\{folder\b/.test(source) && !values.folder) throw new Error('قىسقۇچ ئاتىنى كىرگۈزۈڭ.');
+      if (/\{folder\b/.test(source) && !values.folder) throw new Error('قىسقۇچ نامىنى كىرگۈزۈڭ.');
       if (/\{count\b/.test(source) && !Number.isInteger(count)) throw new Error('پۈتۈن سان كىرگۈزۈڭ.');
       if (/\{temperature\b/.test(source) && !Number.isInteger(temperature)) throw new Error('پۈتۈن سان كىرگۈزۈڭ.');
       const { text, uncertain } = formatMessageDetailed(source, values);
-      return { id, source, text, notes: uncertain.map(() => 'بۇ ئاتنىڭ تەلەپپۇزى يېزىقىدىن بىلىنمەيدۇ؛ قوشۇمچە ئايرىم يېزىلدى. تەكشۈرۈپ بېقىڭ.'), error: '' };
+      return { id, source, text, notes: uncertain.map(() => 'بۇ نامنىڭ قانداق تەلەپپۇز قىلىنىدىغانلىقى يېزىلىشىدىن ئېنىق ئەمەس. شۇڭا قوشۇمچىنى ئايرىم يازدۇق. تەكشۈرۈپ بېقىڭ.'), error: '' };
     } catch (error) {
-      return { id, source, text: '', notes: [], error: error instanceof Error && /[؀-ۿ]/.test(error.message) ? error.message : 'بۇ قىممەت بىلەن ئۇچۇر ھاسىل قىلغىلى بولمىدى.' };
+      return { id, source, text: '', notes: [], error: error instanceof Error && /[؀-ۿ]/.test(error.message) ? error.message : 'بۇ قىممەتنى ئىشلىتىپ ئۇچۇر ھاسىل قىلغىلى بولمىدى.' };
     }
   });
 }
