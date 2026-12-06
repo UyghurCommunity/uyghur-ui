@@ -23,7 +23,7 @@ function syncMotion() {
   document.documentElement.dataset.motion = paused || reduced.matches || document.hidden ? 'paused' : 'running';
   $('interactions-pause').disabled = reduced.matches;
   $('interactions-pause').setAttribute('aria-pressed', String(paused || reduced.matches));
-  $('interactions-pause').textContent = reduced.matches ? 'ھەرىكەت ئازايتىلغان' : paused ? 'ھەرىكەتنى داۋاملاشتۇرۇش ▷' : 'ھەرىكەتنى توختىتىش Ⅱ';
+  $('interactions-pause').textContent = reduced.matches ? 'ھەرىكەت ئازايتىلغان' : paused ? 'ھەرىكەتنى داۋاملاشتۇرۇش' : 'ھەرىكەتنى توختىتىش';
   $('interactions-motion-status').textContent = reduced.matches ? 'سىستېمىڭىز ھەرىكەتنى ئازايتىشنى تاللىغان؛ كونتروللار داۋاملىق ئىشلەيدۇ.' : paused ? 'جانلاندۇرۇش توختىتىلدى. كونتروللار داۋاملىق ئىشلەيدۇ.' : 'ھەرىكەت ئوچۇق. كۇنۇپكا تاختىسى ۋە چەكمە ئېكران بىلەن سىناڭ.';
 }
 function filter() {

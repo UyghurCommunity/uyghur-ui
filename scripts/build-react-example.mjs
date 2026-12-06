@@ -4,8 +4,8 @@ const root=new URL('../',import.meta.url),base=new URL('packages/react/example/'
 const files=[];
 for(const name of['index.html','main.js','style.css','vite.config.js'])files.push([name,await readFile(new URL(name,base))]);
 const packageJSON=JSON.parse(await readFile(new URL('package.json',base),'utf8'));
-packageJSON.dependencies['@uyghurcommunity/ui']='^0.4.0';
-packageJSON.dependencies['@uyghurcommunity/ui-react']='^0.4.0';
+packageJSON.dependencies['@uyghurcommunity/ui']='^0.4.1';
+packageJSON.dependencies['@uyghurcommunity/ui-react']='^0.4.1';
 files.push(['package.json',JSON.stringify(packageJSON,null,2)+'\n']);
 files.push(['README.md','# Uyghur UI React example\n\nRun npm install, then npm run dev. npm run build creates a static app. This portable copy installs @uyghurcommunity/ui and @uyghurcommunity/ui-react 0.4.x from npm, along with React and Vite.\n\nIncludes the writing field, explicit cleanup, controlled dialog/tabs, six cultural interactions and pause/reduced motion. All demo content stays in the browser. ALKATIP Basma fonts load from the supplied external URLs; font binaries are not bundled.\n\nSource: https://github.com/UyghurCommunity/uyghur-ui/tree/main/packages/react/example\n']);
 for(const name of['LICENSE','THIRD_PARTY_NOTICES.md'])files.push([name,await readFile(new URL(name,root))]);

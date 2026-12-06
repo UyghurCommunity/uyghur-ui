@@ -1,3 +1,4 @@
+import { iconSVG } from './icons.js';
 export { iconSVG, flagSVG, iconNames, coloredIconNames, directionalIcons, iconCatalog, iconCategories, findIcons } from './icons.js';
 export { mapSVG, mapMetadata } from './maps.js';
 
@@ -186,7 +187,7 @@ export function showToast(region, message, { duration = 8000, dismissLabel = 'ئ
   if (!region?.ownerDocument || typeof message !== 'string' || !Number.isFinite(duration) || duration < 0) throw new TypeError('Supply a region, text message, and nonnegative duration');
   const doc = region.ownerDocument, toast = doc.createElement('div'), text = doc.createElement('span'), button = doc.createElement('button');
   const previous = doc.activeElement;
-  toast.className = 'ug-toast'; text.textContent = message; button.type = 'button'; button.textContent = '×'; button.setAttribute('aria-label', dismissLabel);
+  toast.className = 'ug-toast'; text.textContent = message; button.type = 'button'; button.innerHTML = iconSVG('close', { size: 16 }); button.setAttribute('aria-label', dismissLabel);
   toast.append(text, button); region.append(toast);
   let timer, dismissed = false;
   function dismiss() { if (dismissed) return; dismissed = true; if (timer) clearTimeout(timer); const restoreFocus = toast.contains(doc.activeElement); button.removeEventListener('click', dismiss); toast.remove(); if (restoreFocus && previous?.isConnected && typeof previous.focus === 'function') previous.focus(); }

@@ -202,7 +202,7 @@ test('responsive TOC copies track fast section jumps together without moving foc
 test('blank English search opens English guide shortcuts while typed search stays bilingual', async () => {
   const {doc,win,get}=fixture();doc.documentElement.setAttribute('lang','en');
   const routes=['installation','quick-start','components','icons'];
-  const bilingual={version:'0.4.0',entries:[...payload.entries,
+  const bilingual={version:'0.4.1',entries:[...payload.entries,
     ...routes.map(slug=>({title:`English ${slug}`,en:`English ${slug}`,description:'English guide.',href:`guide/en/${slug}.html`,keywords:['english']})),
     {title:'React installation',en:'React',description:'English React installation.',href:'guide/en/installation.html#install-react',keywords:['react']},
   ]};
