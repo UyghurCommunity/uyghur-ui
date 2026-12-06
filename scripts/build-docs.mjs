@@ -49,7 +49,7 @@ const entries=[
  ...interactionsMetadata.map(({id,title,en,description,keywords})=>({title,en,description,href:`interactions.html#interaction-${id}`,keywords:[...keywords,'interaction','interactions','جانلىق تەسىرلەر','ھەرىكەت']})),
  ...iconCatalog.map(entry=>({title:entry.ug,en:entry.en,description:`${entry.ug} · ${entry.name} · SVG`,href:`index.html#icon-${entry.name}`,keywords:[entry.name,entry.category,...entry.keywords,'icon','سىنبەلگە']})),
  {title:'شەرقىي تۈركىستان بايرىقى',en:'East Turkistan flag',description:'بايراق SVG ھۆججىتى ۋە ئىشلىتىش ئۇسۇلى.',href:'index.html#flag',keywords:['flag','SVG','بايراق']},
- {title:'شەرقىي تۈركىستان خەرىتىسى',en:'East Turkistan map',description:'سىزىقلىق ۋە تولدۇرۇلغان SVG خەرىتىسى، ئەسلى GeoJSON ۋە مەنبە ئۇچۇرى.',href:'index.html#map',keywords:['map','SVG','خەرىتە','East Turkistan','شەرقىي تۈركىستان','outline','filled','GeoJSON','Natural Earth','geography','شىنجاڭ','Xinjiang']},
+ {title:'شەرقىي تۈركىستان خەرىتىسى',en:'East Turkistan map',description:'سىزىقلىق ۋە تولدۇرۇلغان SVG خەرىتىسى، ئەسلى GeoJSON ۋە مەنبە ئۇچۇرى.',href:'index.html#map',keywords:['map','SVG','خەرىتە','East Turkistan','شەرقىي تۈركىستان','outline','filled','GeoJSON','Natural Earth','geography']},
  ...siteSearchEntries,
 ];
 await writeFile(resolve(root,'assets/docs-search.json'),JSON.stringify({version:siteVersion,entries},null,2)+'\n');

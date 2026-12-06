@@ -22,19 +22,17 @@ export const mapMetadata = Object.freeze({
     "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
     "credit": "Made with Natural Earth.",
     "sourceFeature": {
-      "name": "Xinjiang",
       "adm1_code": "CHN-1756",
-      "iso_3166_2": "CN-XJ",
       "ne_id": 1159312657
     },
     "globalGeoJSONSHA256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
-    "extractedGeoJSONSHA256": "bffad16acb24e384c0f2c431cec4710f111b54ed3b027c636b31fbe6500e2713",
+    "extractedGeoJSONSHA256": "46f84133e2981a15225b635189c6e2883d94d920f77c1475c70deda207caa7f4",
     "extractedGeoJSON": "east-turkistan.source.geojson",
     "accessed": "2026-11-07"
   },
   "boundaryBasis": {
-    "en": "Natural Earth’s Xinjiang admin-1 polygon (CHN-1756 / CN-XJ), layer 5.1.1. This is the dataset’s modern administrative outline, not a reconstruction of historical boundaries.",
-    "ug": "Natural Earth نىڭ شىنجاڭ مەمۇرىي رايون پولىگونى (CHN-1756 / CN-XJ)، 5.1.1 نەشرى. بۇ سانلىق مەلۇماتتىكى ھازىرقى مەمۇرىي سىزىق؛ تارىخىي چېگرالارنى قايتا قۇرۇش ئەمەس."
+    "en": "Natural Earth’s admin-1 polygon CHN-1756, layer 5.1.1. This is the dataset’s modern administrative outline, not a reconstruction of historical boundaries.",
+    "ug": "Natural Earth نىڭ CHN-1756 نومۇرلۇق مەمۇرىي رايون پولىگونى، 5.1.1 نەشرى. بۇ سانلىق مەلۇماتتىكى ھازىرقى مەمۇرىي سىزىق؛ تارىخىي چېگرالارنى قايتا قۇرۇش ئەمەس."
   },
   "geometry": {
     "type": "Polygon",

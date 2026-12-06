@@ -115,13 +115,13 @@ test('the retained source is the pinned single modern admin-1 polygon, with a ve
   assert.equal(feature.geometry.type, 'Polygon');
   assert.equal(feature.geometry.coordinates.length, 1);
   assert.deepEqual(mapMetadata.source.sourceFeature, {
-    name: 'Xinjiang', adm1_code: 'CHN-1756', iso_3166_2: 'CN-XJ', ne_id: 1159312657,
+    adm1_code: 'CHN-1756', ne_id: 1159312657,
   });
   for (const [key, value] of Object.entries(mapMetadata.source.sourceFeature)) {
     assert.equal(feature.properties[key], value, `original source property ${key}`);
   }
   const digest = createHash('sha256').update(sourceBytes).digest('hex');
-  assert.equal(digest, 'bffad16acb24e384c0f2c431cec4710f111b54ed3b027c636b31fbe6500e2713');
+  assert.equal(digest, '46f84133e2981a15225b635189c6e2883d94d920f77c1475c70deda207caa7f4');
   assert.equal(mapMetadata.source.extractedGeoJSONSHA256, digest);
   assert.equal(mapMetadata.source.globalGeoJSONSHA256, '22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5');
   assert.equal(mapMetadata.source.provider, 'Natural Earth');
@@ -132,7 +132,7 @@ test('the retained source is the pinned single modern admin-1 polygon, with a ve
   assert.ok(mapMetadata.source.rawUrl.includes(`/${mapMetadata.source.repositoryCommit}/geojson/`));
   assert.equal(mapMetadata.source.license, 'Public domain');
   assert.equal(mapMetadata.source.licenseUrl, 'https://www.naturalearthdata.com/about/terms-of-use/');
-  assert.match(mapMetadata.boundaryBasis.en, /Xinjiang admin-1 polygon \(CHN-1756 \/ CN-XJ\)/);
+  assert.match(mapMetadata.boundaryBasis.en, /admin-1 polygon CHN-1756/);
   assert.match(mapMetadata.boundaryBasis.en, /modern administrative outline, not a reconstruction of historical boundaries/);
   assert.match(mapMetadata.boundaryBasis.ug, /\p{Script=Arabic}/u);
 });

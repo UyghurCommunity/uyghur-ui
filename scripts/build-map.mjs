@@ -1,7 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
-// Rebuild offline from the unmodified feature extracted from the pinned release.
+// Rebuild offline from the feature extracted from the pinned release. Its geometry
+// is unmodified; its properties are reduced to the Natural Earth identifiers.
 // The full global dataset is intentionally not needed by package consumers or CI.
 const root = new URL('../', import.meta.url);
 const sourcePath = 'assets/maps/east-turkistan.source.geojson';
@@ -11,7 +12,7 @@ if (source.type !== 'FeatureCollection' || source.features.length !== 1) {
   throw new Error('Expected exactly one source feature.');
 }
 const feature = source.features[0];
-if (feature.properties.adm1_code !== 'CHN-1756' || feature.properties.iso_3166_2 !== 'CN-XJ') {
+if (feature.properties.adm1_code !== 'CHN-1756' || feature.properties.ne_id !== 1159312657) {
   throw new Error('Unexpected Natural Earth region.');
 }
 const { type, coordinates } = feature.geometry;
@@ -55,8 +56,8 @@ const path = rings.map(ring => ring.map((point, index) => {
 }).join('') + 'Z').join('');
 const viewBox = `0 0 ${width} ${height}`;
 const boundaryBasis = {
-  en: 'Natural Earth’s Xinjiang admin-1 polygon (CHN-1756 / CN-XJ), layer 5.1.1. This is the dataset’s modern administrative outline, not a reconstruction of historical boundaries.',
-  ug: 'Natural Earth نىڭ شىنجاڭ مەمۇرىي رايون پولىگونى (CHN-1756 / CN-XJ)، 5.1.1 نەشرى. بۇ سانلىق مەلۇماتتىكى ھازىرقى مەمۇرىي سىزىق؛ تارىخىي چېگرالارنى قايتا قۇرۇش ئەمەس.',
+  en: 'Natural Earth’s admin-1 polygon CHN-1756, layer 5.1.1. This is the dataset’s modern administrative outline, not a reconstruction of historical boundaries.',
+  ug: 'Natural Earth نىڭ CHN-1756 نومۇرلۇق مەمۇرىي رايون پولىگونى، 5.1.1 نەشرى. بۇ سانلىق مەلۇماتتىكى ھازىرقى مەمۇرىي سىزىق؛ تارىخىي چېگرالارنى قايتا قۇرۇش ئەمەس.',
 };
 const metadata = {
   id: 'east-turkistan',
@@ -74,7 +75,7 @@ const metadata = {
     license: 'Public domain',
     licenseUrl: 'https://www.naturalearthdata.com/about/terms-of-use/',
     credit: 'Made with Natural Earth.',
-    sourceFeature: { name: 'Xinjiang', adm1_code: 'CHN-1756', iso_3166_2: 'CN-XJ', ne_id: 1159312657 },
+    sourceFeature: { adm1_code: 'CHN-1756', ne_id: 1159312657 },
     globalGeoJSONSHA256: '22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5',
     extractedGeoJSONSHA256: createHash('sha256').update(sourceBytes).digest('hex'),
     extractedGeoJSON: 'east-turkistan.source.geojson',
