@@ -14,13 +14,13 @@ test('message demo gives each value the right suffix', () => {
     saved: 'ھۆججەتلەرگە ساقلاندى',
     unread: '3 يېڭى ئۇچۇر',
     more: '3 تىن ئارتۇق كىشى قاتناشتى',
-    weather: `قەشقەردە ھاۋا ${FSI}-5${PDI} گرادۇس (مىنۇس بەش گرادۇس)`,
+    weather: `قەشقەرنىڭ ھاۋا تېمپېراتۇرىسى نۆلدىن تۆۋەن بەش گرادۇس (${FSI}-5${PDI} °C)`,
     route: 'ئۈرۈمچى ۋە قەشقەرگە بارىمىز',
   });
   const changed = text({ folder: 'رەسىملەر', count: 0, city: 'غۇلجا', temperature: 12 });
   assert.equal(changed.saved, 'رەسىملەرگە ساقلاندى');
   assert.equal(changed.unread, 'يېڭى ئۇچۇر يوق');
-  assert.equal(changed.weather, 'غۇلجىدا ھاۋا 12 گرادۇس (ئون ئىككى گرادۇس)');
+  assert.equal(changed.weather, 'غۇلجىنىڭ ھاۋا تېمپېراتۇرىسى ئون ئىككى گرادۇس (12 °C)');
   assert.equal(changed.route, 'ئۈرۈمچى ۋە غۇلجىغا بارىمىز');
 });
 
